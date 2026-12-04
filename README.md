@@ -29,7 +29,7 @@ Projet universitaire **SOA** (Java EE / **Jakarta EE**, sans Spring Boot) et can
 |:-:|---|---|
 | 🧭 | [**01 · Manuel Git & GitHub**](docs/01-MANUEL-GIT-GITHUB.md) | Installer Git, les commandes, les branches, les PR, les conflits, notre workflow à deux |
 | 🏛️ | [**02 · La SOA expliquée avec SAHRAWATT**](docs/02-SOA-SAHRAWATT-JAKARTA-EE.md) | Comprendre la SOA, l'architecture Jakarta EE du projet, SOAP/REST, et **les logiciels à installer (versions exactes)** |
-| 🗂️ | [**03 · Répartition des tâches & guides d'installation**](docs/03-REPARTITION-DES-TACHES.md) | Qui fait quoi (T01 → T42), le planning, et les guides pas à pas (JDK, WildFly, PostgreSQL, Nginx, création du projet) |
+| 🗂️ | [**03 · Répartition des tâches & guides d'installation**](docs/03-REPARTITION-DES-TACHES.md) | Qui fait quoi (T01 → T43, R01 → R06), le planning, et les guides pas à pas (JDK, WildFly, PostgreSQL, Nginx, création du projet) |
 
 > [!TIP]
 > 🚀 **Par où commencer ?** Lisez le **01**, installez les outils avec le **03** (guides G1 → G4), puis attaquez vos tâches T01 / T02.
@@ -39,7 +39,8 @@ Projet universitaire **SOA** (Java EE / **Jakarta EE**, sans Spring Boot) et can
 | Membre | Profil | Rôle |
 |---|---|---|
 | 👨‍💻 Idy | Développement des systèmes informatiques · SI | Logique métier, services Java, base de données |
-| 👨‍🔧 Collègue | Réseaux & télécommunications · RSC | Infrastructure, serveur, réseau, déploiement, tests, une partie de l'interface |
+| 🎨 Collègue | Réseaux & télécommunications · RSC | Tout le frontend : application React, design, interface, 3D |
+| 🤝 Les deux | | Rapport et présentation |
 
 ## 🗺️ Feuille de route
 
