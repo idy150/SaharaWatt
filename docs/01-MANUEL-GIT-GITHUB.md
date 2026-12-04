@@ -427,7 +427,7 @@ sequenceDiagram
     autonumber
     participant I as 👨‍💻 Idy (SI)
     participant G as ☁️ GitHub
-    participant C as 👨‍🔧 Collègue (RSC)
+    participant C as 🎨 Collègue (React)
     I->>G: push feature/service-exploitation
     I->>G: ouvre la PR #3 (tâche T05)
     G-->>C: notification de review

@@ -9,6 +9,7 @@
 ![WildFly](https://img.shields.io/badge/WildFly-42-CC0000?style=for-the-badge&logo=redhat&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-3.9-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+![React](https://img.shields.io/badge/React-Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-interdit%20par%20le%20prof-lightgrey?style=for-the-badge&logo=springboot&logoColor=white)
 
 </div>
@@ -136,7 +137,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    P1["🖼️ Phase 1<br/>Prototype interface<br/>(2 semaines)"] --> P2["🧠 Phase 2<br/>Logique métier<br/>+ services"] --> P3["🗄️ Phase 3<br/>Base de données<br/>PostgreSQL"] --> P4["🧊 Phase 4<br/>Ferme 3D<br/>Three.js"]
+    P1["🖼️ Phase 1<br/>Prototype interface<br/>(2 semaines)"] --> P2["🧠 Phase 2<br/>Logique métier<br/>+ services"] --> P3["🗄️ Phase 3<br/>Base de données<br/>PostgreSQL"] --> P4["🧊 Phase 4<br/>Ferme 3D<br/>React Three Fiber"]
 ```
 
 Le détail des tâches est dans 👉 [03-REPARTITION-DES-TACHES.md](03-REPARTITION-DES-TACHES.md).
@@ -153,15 +154,14 @@ Le détail des tâches est dans 👉 [03-REPARTITION-DES-TACHES.md](03-REPARTITI
 
 ```mermaid
 flowchart TB
-    U["👨‍🌾 Navigateur<br/>HTML · CSS · JavaScript<br/>(Three.js en phase 4)"]
+    U["👨‍🌾 Navigateur<br/>Application React (Vite)<br/>(React Three Fiber en phase 4)"]
 
-    subgraph INFRA["🛡️ Infrastructure (collègue RSC)"]
-      GW["🚪 Passerelle API<br/>Nginx (reverse proxy)<br/>:80 → :8080"]
+    subgraph INFRA["🛡️ Infrastructure (Idy)"]
+      GW["🚪 Passerelle API<br/>Nginx : sert le build React<br/>+ reverse proxy :80 → :8080"]
       KC["🔐 Keycloak<br/>(phase 2+)"]
     end
 
     subgraph WF["🟥 Serveur WildFly 42 (Jakarta EE 11) — :8080"]
-      WEB["🖼️ sahrawatt-web.war<br/>pages statiques"]
       EXP["🌾 exploitation-service.war<br/>REST · JAX-RS"]
       CAT["📦 catalogue-service.war<br/>REST · JAX-RS"]
       SCE["🎬 scenario-service.war<br/>REST · JAX-RS + client SOAP"]
@@ -178,7 +178,7 @@ flowchart TB
     end
 
     U --> GW
-    GW --> WEB & EXP & CAT & SCE & DEV
+    GW --> EXP & CAT & SCE & DEV
     GW -. vérifie le jeton .-> KC
     SCE -- "SOAP" --> SIM
     SCE -- "SimulationDemandée" --> JMS --> SIM
@@ -207,10 +207,10 @@ flowchart TB
 | 🎬 **scenario-service** | 🌐 REST | JAX-RS, JAX-WS (client), JMS, JPA | `POST /api/v1/simulations`, `GET /api/v1/simulations/{id}` | `farm_layout`, `simulation_run` |
 | 🧮 **simulation-service** | 🧼 SOAP | **JAX-WS**, CDI, JMS (MDB) | `SimulationService?wsdl` → `calculerPompage`, `dimensionnerPV` | ❌ aucune (sans état) |
 | 📝 **devis-service** | 🌐 REST | JAX-RS, JPA | `POST /api/v1/quote-requests` | `quote_request`, `quote` |
-| 🖼️ **sahrawatt-web** | Statique | — | `/` | — |
+| 🖼️ **frontend** (React) | Application web | — (React, Vite, React Router) | `/` servi par Nginx | — |
 
 > [!TIP]
-> 🎯 **Pour le prototype (2 semaines)**, on se concentre sur **sahrawatt-web** + **simulation-service** (SOAP, juste des formules) + des **réponses REST fictives**. Les autres services arrivent en phase 2.
+> 🎯 **Pour le prototype (2 semaines)**, on se concentre sur **l'application React** + **simulation-service** (SOAP, juste des formules) + des **réponses REST fictives**. Les autres services arrivent en phase 2.
 
 ---
 
@@ -245,11 +245,11 @@ SaharaWatt/
 ├── 📂 services/
 │   ├── 📂 simulation-service/      ← SOAP (JAX-WS)          👨‍💻 Idy
 │   ├── 📂 exploitation-service/    ← REST (JAX-RS)          👨‍💻 Idy
-│   ├── 📂 catalogue-service/       ← REST (JAX-RS)          👨‍💻 Idy (+ collègue)
+│   ├── 📂 catalogue-service/       ← REST (JAX-RS)          👨‍💻 Idy
 │   ├── 📂 scenario-service/        ← REST + client SOAP     👨‍💻 Idy
 │   └── 📂 devis-service/           ← REST (phase 2)
-├── 📂 web/                         ← sahrawatt-web (HTML/CSS/JS)  🤝 les deux
-├── 📂 infra/                       ← Nginx, scripts SQL, scripts WildFly 👨‍🔧 collègue
+├── 📂 frontend/                    ← application React (Vite)  🎨 Collègue
+├── 📂 infra/                       ← Nginx, scripts SQL, scripts WildFly 👨‍💻 Idy
 └── 📂 docs/                        ← cette documentation
 ```
 
@@ -524,7 +524,8 @@ sequenceDiagram
 | 5 | 🐘 **PostgreSQL** (+ **pgAdmin 4** inclus) | **17.x** | <https://www.postgresql.org/download/> | La base de données |
 | 6 | 🔌 **Pilote JDBC PostgreSQL** | **42.7.x** (fichier `postgresql-42.7.x.jar`) | <https://jdbc.postgresql.org/download/> | Permet à WildFly de parler à PostgreSQL |
 | 7 | 🟠 **Git** + ⚫ **GitHub CLI** | Git **2.4x+**, gh **2.x** | <https://git-scm.com/downloads> · <https://cli.github.com/> | Travailler ensemble (voir [manuel 01](01-MANUEL-GIT-GITHUB.md)) |
-| 8 | 🟦 **Visual Studio Code** | dernière | <https://code.visualstudio.com/> | Éditer HTML/CSS/JS de l'interface |
+| 8 | 🟩 **Node.js** (avec npm) | **24 LTS** | <https://nodejs.org/fr/download> | Lancer et construire l'application **React** (Vite) |
+| 8 bis | 🟦 **Visual Studio Code** | dernière | <https://code.visualstudio.com/> | Éditer le code React (extensions ES7+ React snippets, ESLint, Prettier) |
 | 9 | 📮 **Postman** | dernière | <https://www.postman.com/downloads/> | Tester les services **REST** |
 | 10 | 🧼 **SoapUI Open Source** | **5.x** | <https://www.soapui.org/downloads/soapui/> | Tester le service **SOAP** |
 
@@ -532,12 +533,12 @@ sequenceDiagram
 
 | Logiciel | Version | Phase | Qui |
 |---|---|:-:|---|
-| 🚪 **Nginx** (passerelle API) | dernière **stable** (1.28 ou plus) | 1 – 2 | 👨‍🔧 Collègue |
-| 🔐 **Keycloak** (authentification) | dernière version stable (26.x ou plus), **la même** sur les deux PC | 2 | 👨‍🔧 Collègue |
+| 🚪 **Nginx** (passerelle API) | dernière **stable** (1.28 ou plus) | 1 – 2 | 👨‍💻 Idy |
+| 🔐 **Keycloak** (authentification) | dernière version stable (26.x ou plus), **la même** sur les deux PC | 2 | 👨‍💻 Idy (serveur) · 🎨 Collègue (connexion dans React avec `keycloak-js`) |
 | 🗺️ **PostGIS** (cartes, parcelles) | **3.5.x** pour PostgreSQL 17 (via *Stack Builder*) | 3 | 👨‍💻 Idy |
-| 🐳 **Docker Desktop** | dernière | 3 | 👨‍🔧 Collègue |
-| 🧊 **Three.js** | version figée chargée par CDN (ex. `three@0.170.0`) | 4 | 🤝 les deux |
-| 🎨 **Blender** (modèles 3D `.glb`) | **4.x LTS** | 4 | 🤝 |
+| 🐳 **Docker Desktop** | dernière | 3 – 4 | 👨‍💻 Idy |
+| 🧊 **Three.js + React Three Fiber + drei** | installés avec `npm` (versions figées dans `package-lock.json`) | 4 | 🎨 Collègue |
+| 🎨 **Blender** (modèles 3D `.glb`) | **4.x LTS** | 4 | 🎨 Collègue |
 
 ### 🧯 Les pièges à éviter
 
