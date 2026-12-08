@@ -1,0 +1,5 @@
+[
+  { "id": 101, "date": "2026-12-05", "exploitation": "Ferme Oasis de Rosso", "volumeM3j": 20, "hmtM": 35, "eh": 1.91, "ee": 3.47, "ppv": 0.92 },
+  { "id": 102, "date": "2026-12-03", "exploitation": "Champ familial de Kaédi", "volumeM3j": 12, "hmtM": 18, "eh": 0.59, "ee": 1.07, "ppv": 0.29 },
+  { "id": 103, "date": "2026-11-28", "exploitation": "Ferme Oasis de Rosso", "volumeM3j": 30, "hmtM": 40, "eh": 3.27, "ee": 5.95, "ppv": 1.59 }
+]

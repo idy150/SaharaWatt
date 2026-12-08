@@ -1,0 +1,13 @@
+[
+  { "id": "P-01", "categorie": "Pompe", "nom": "Pompe immergée SolarFlow 750", "fabricant": "AquaSahel", "puissanceW": 750, "prixMru": 48000, "detail": "Débit max 4 m³/h · HMT max 60 m" },
+  { "id": "P-02", "categorie": "Pompe", "nom": "Pompe de surface SunLift 400", "fabricant": "Nour Pompes", "puissanceW": 400, "prixMru": 26500, "detail": "Débit max 3 m³/h · HMT max 25 m" },
+  { "id": "P-03", "categorie": "Pompe", "nom": "Pompe immergée DeepSun 1500", "fabricant": "AquaSahel", "puissanceW": 1500, "prixMru": 87000, "detail": "Débit max 7 m³/h · HMT max 90 m" },
+  { "id": "S-01", "categorie": "Panneau", "nom": "Panneau monocristallin 410 Wc", "fabricant": "Sahara Solar", "puissanceW": 410, "prixMru": 6800, "detail": "Rendement 21 % · 1,72 × 1,13 m" },
+  { "id": "S-02", "categorie": "Panneau", "nom": "Panneau monocristallin 550 Wc", "fabricant": "Sahara Solar", "puissanceW": 550, "prixMru": 8900, "detail": "Rendement 21,5 % · 2,27 × 1,13 m" },
+  { "id": "S-03", "categorie": "Panneau", "nom": "Panneau polycristallin 330 Wc", "fabricant": "Atlas Énergie", "puissanceW": 330, "prixMru": 4700, "detail": "Rendement 17 % · 1,96 × 0,99 m" },
+  { "id": "R-01", "categorie": "Réservoir", "nom": "Citerne PEHD 5 m³", "fabricant": "Plastimaur", "puissanceW": 0, "prixMru": 21000, "detail": "Anti-UV · sur tour métallique 3 m" },
+  { "id": "R-02", "categorie": "Réservoir", "nom": "Bassin béton 20 m³", "fabricant": "BTP Nouakchott", "puissanceW": 0, "prixMru": 62000, "detail": "Construction sur place" },
+  { "id": "F-01", "categorie": "Filtre", "nom": "Filtre à disques 1\"", "fabricant": "IrriPlus", "puissanceW": 0, "prixMru": 2400, "detail": "130 microns · pour goutte-à-goutte" },
+  { "id": "F-02", "categorie": "Filtre", "nom": "Filtre à sable 2\"", "fabricant": "IrriPlus", "puissanceW": 0, "prixMru": 9800, "detail": "Eau de fleuve chargée" },
+  { "id": "C-01", "categorie": "Contrôleur", "nom": "Variateur solaire MPPT 1,5 kW", "fabricant": "Nour Pompes", "puissanceW": 1500, "prixMru": 15500, "detail": "Démarrage progressif · protection marche à sec" }
+]

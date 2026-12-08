@@ -1,0 +1,5 @@
+[
+  { "id": 1, "nom": "SolaireMaur Services", "ville": "Nouakchott", "note": 4.7 },
+  { "id": 2, "nom": "Rosso Irrigation Pro", "ville": "Rosso", "note": 4.5 },
+  { "id": 3, "nom": "Énergies du Fleuve", "ville": "Kaédi", "note": 4.3 }
+]
