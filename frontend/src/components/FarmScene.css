@@ -1,0 +1,323 @@
+/* =========================================================
+   Scène animée SAHRAWATT
+   Tous les éléments .anim démarrent après leur retard --d
+   et restent dans leur état final (fill-mode: both).
+   ========================================================= */
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene .anim {
+  animation-delay: var(--d, 0s);
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Ciel ---------- */
+.etoile { fill: #fff7e0; }
+
+.lever-soleil {
+  animation-name: lever-soleil;
+  animation-duration: 2.4s;
+}
+
+.soleil {
+  fill: #ffcf4a;
+  stroke: #ffe58f;
+  stroke-width: 6;
+}
+
+.rayon {
+  stroke: #ffc53d;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.rayons {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: tourner 40s linear infinite;
+}
+
+/* ---------- Paysage ---------- */
+.dune-loin { fill: #e6c48d; }
+.dune-proche { fill: #efd5a3; }
+
+.voile-nuit { fill: #0d1a2b; opacity: 0.55; }
+
+.champ-humide { fill: #6e4f2e; opacity: 0.38; }
+
+.fissure {
+  fill: none;
+  stroke: #9b773f;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sillon {
+  stroke: #a98249;
+  stroke-width: 2.5;
+}
+
+.sillon-eau {
+  stroke: #3d9be3;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* ---------- Énergie & eau ---------- */
+.tuyau {
+  fill: none;
+  stroke: #8f9aa6;
+  stroke-width: 9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.cable {
+  fill: none;
+  stroke: #3a3f47;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.trace {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation-name: trace;
+  animation-duration: 0.8s;
+  animation-timing-function: ease-in-out;
+}
+
+.trace.rapide { animation-duration: 0.7s; }
+
+.energie { stroke: #ffc21a; stroke-width: 5; }
+.eau { stroke: #3d9be3; stroke-width: 6; }
+
+.flux {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 6 14;
+}
+
+.scene .flux-energie {
+  stroke: #fff3a8;
+  stroke-width: 3;
+  animation-name: fondu-entrant, flux;
+  animation-duration: 0.4s, 0.9s;
+  animation-timing-function: ease, linear;
+  animation-iteration-count: 1, infinite;
+}
+
+.scene .flux-eau {
+  stroke: #d8efff;
+  stroke-width: 3;
+  animation-name: fondu-entrant, flux;
+  animation-duration: 0.4s, 1.2s;
+  animation-timing-function: ease, linear;
+  animation-iteration-count: 1, infinite;
+}
+
+/* ---------- Panneaux ---------- */
+.pied {
+  stroke: #6c7580;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.panneau-cadre { fill: #dfe6ee; }
+.panneau-cellules { fill: #1f4677; }
+
+.panneau-ligne {
+  stroke: #4f7fbd;
+  stroke-width: 1.4;
+}
+
+.eclat {
+  fill: #ffffff;
+  opacity: 0;
+  animation-name: eclat;
+  animation-duration: 0.9s;
+}
+
+/* ---------- Pompe & puits ---------- */
+.puits-bord { fill: #a8957a; }
+.puits-fond { fill: #2c3e50; }
+.pompe { fill: #e9edf1; stroke: #6c7580; stroke-width: 2; }
+.pompe-haut { fill: var(--soleil, #f29a1f); }
+.pompe-eclair { fill: var(--soleil, #f29a1f); }
+
+.pompe-onde {
+  fill: none;
+  stroke: #ffc21a;
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: onde;
+  animation-duration: 1.2s;
+}
+
+/* ---------- Réservoir ---------- */
+.reservoir { fill: #f4f6f8; }
+
+.reservoir-contour {
+  fill: none;
+  stroke: #7d8894;
+  stroke-width: 3;
+}
+
+.reservoir-couvercle { fill: #c9d1da; stroke: #7d8894; stroke-width: 2; }
+
+.pied-reservoir {
+  stroke: #7d8894;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.pied-reservoir.fin { stroke-width: 3; }
+
+.remplir {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation-name: remplir;
+  animation-duration: 1.4s;
+  animation-timing-function: ease-in-out;
+}
+
+.vague {
+  fill: #8fcaf5;
+  animation: vague 2.2s linear infinite;
+}
+
+/* ---------- Cultures ---------- */
+.plant-ombre { fill: rgba(60, 40, 20, 0.18); }
+
+.plant-tige {
+  fill: none;
+  stroke: #2b7a3b;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.plant-0 .plant-feuille { fill: #2f9e55; }
+.plant-0 .plant-feuille-claire { fill: #5cc471; }
+.plant-1 .plant-feuille { fill: #3aa860; }
+.plant-1 .plant-feuille-claire { fill: #7dd16b; }
+.plant-2 .plant-feuille { fill: #278a49; }
+.plant-2 .plant-feuille-claire { fill: #4fb866; }
+
+.pousse,
+.pop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.pousse {
+  animation-name: pousse;
+  animation-duration: 0.75s;
+}
+
+.pop {
+  animation-name: pop;
+  animation-duration: 0.65s;
+}
+
+/* ---------- Fondus génériques ---------- */
+.fondu-entrant {
+  animation-name: fondu-entrant;
+  animation-duration: 0.6s;
+}
+
+.fondu-sortant {
+  animation-name: fondu-sortant;
+  animation-duration: 0.6s;
+}
+
+.fondu-entrant.lent,
+.fondu-sortant.lent {
+  animation-duration: 1.9s;
+}
+
+/* ---------- Mode statique : état final directement ---------- */
+.scene-statique .anim {
+  animation-duration: 1ms;
+  animation-delay: 0s;
+}
+
+.scene-statique .flux-energie,
+.scene-statique .flux-eau {
+  animation-duration: 1ms, 0.9s;
+}
+
+.scene-statique .flux-eau {
+  animation-duration: 1ms, 1.2s;
+}
+
+/* ---------- Images clés ---------- */
+@keyframes lever-soleil {
+  from { transform: translateY(380px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes tourner {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fondu-entrant {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fondu-sortant {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes trace {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes flux {
+  to { stroke-dashoffset: -40; }
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.4); }
+  60% { opacity: 1; transform: translateY(0) scale(1.08, 0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pousse {
+  0% { transform: scale(0); }
+  65% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes remplir {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes vague {
+  to { transform: translateX(-60px); }
+}
+
+@keyframes eclat {
+  0% { opacity: 0; }
+  40% { opacity: 0.65; }
+  100% { opacity: 0; }
+}
+
+@keyframes onde {
+  0% { opacity: 1; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(2.4); }
+}

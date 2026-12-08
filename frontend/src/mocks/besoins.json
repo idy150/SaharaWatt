@@ -1,0 +1,14 @@
+[
+  { "mois": "Jan", "m3j": 14 },
+  { "mois": "Fév", "m3j": 16 },
+  { "mois": "Mar", "m3j": 19 },
+  { "mois": "Avr", "m3j": 23 },
+  { "mois": "Mai", "m3j": 26 },
+  { "mois": "Juin", "m3j": 28 },
+  { "mois": "Juil", "m3j": 24 },
+  { "mois": "Août", "m3j": 20 },
+  { "mois": "Sep", "m3j": 21 },
+  { "mois": "Oct", "m3j": 22 },
+  { "mois": "Nov", "m3j": 18 },
+  { "mois": "Déc", "m3j": 15 }
+]
